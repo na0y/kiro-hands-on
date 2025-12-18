@@ -166,16 +166,50 @@ class AttendanceView {
     /**
      * メッセージを表示
      * @param {string} message - 表示するメッセージ
-     * @param {string} type - メッセージタイプ ('success' | 'error')
+     * @param {string} type - メッセージタイプ ('success' | 'error' | 'warning' | 'info')
      */
     showMessage(message, type = 'success') {
         this.messageArea.textContent = message;
         this.messageArea.className = `message-area message-${type}`;
         
-        // 3秒後にメッセージをクリア
+        // エラーと警告は長めに表示、その他は3秒後にクリア
+        const clearDelay = (type === 'error' || type === 'warning') ? 5000 : 3000;
+        
         setTimeout(() => {
             this.clearMessage();
-        }, 3000);
+        }, clearDelay);
+    }
+
+    /**
+     * 再試行オプションを表示
+     * @param {string} operation - 失敗した操作名
+     * @param {Function} retryCallback - 再試行時のコールバック
+     */
+    showRetryOptions(operation, retryCallback) {
+        // 既存の再試行ボタンがあれば削除
+        const existingRetryBtn = document.querySelector('.retry-button');
+        if (existingRetryBtn) {
+            existingRetryBtn.remove();
+        }
+
+        // 再試行ボタンを作成
+        const retryButton = document.createElement('button');
+        retryButton.textContent = `${operation}を再試行`;
+        retryButton.className = 'retry-button';
+        retryButton.onclick = () => {
+            retryButton.remove();
+            retryCallback();
+        };
+
+        // メッセージエリアの後に挿入
+        this.messageArea.parentNode.insertBefore(retryButton, this.messageArea.nextSibling);
+
+        // 10秒後に自動削除
+        setTimeout(() => {
+            if (retryButton.parentNode) {
+                retryButton.remove();
+            }
+        }, 10000);
     }
 
     /**
