@@ -3,27 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="従業員の出勤・退勤時刻を記録する勤怠管理システム">
+    <meta name="theme-color" content="#2c3e50">
     <title>勤怠打刻システム</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
     <div class="container">
-        <header>
+        <header role="banner">
             <h1>勤怠打刻システム</h1>
         </header>
         
-        <main>
-            <section class="clock-section">
-                <div class="clock-buttons">
-                    <button id="clockInBtn" class="clock-btn clock-in">出勤</button>
-                    <button id="clockOutBtn" class="clock-btn clock-out">退勤</button>
+        <main role="main">
+            <section class="clock-section" aria-labelledby="clock-heading">
+                <h2 id="clock-heading" class="sr-only">打刻操作</h2>
+                <div class="clock-buttons" role="group" aria-label="打刻ボタン">
+                    <button id="clockInBtn" class="clock-btn clock-in" type="button" 
+                            aria-describedby="messageArea">
+                        <span class="btn-icon" aria-hidden="true">🕘</span>
+                        <span class="btn-text">出勤</span>
+                    </button>
+                    <button id="clockOutBtn" class="clock-btn clock-out" type="button" 
+                            aria-describedby="messageArea">
+                        <span class="btn-icon" aria-hidden="true">🕕</span>
+                        <span class="btn-text">退勤</span>
+                    </button>
                 </div>
-                <div id="messageArea" class="message-area"></div>
+                <div id="messageArea" class="message-area" role="status" aria-live="polite" aria-atomic="true"></div>
             </section>
             
-            <section class="history-section">
-                <h2>打刻履歴</h2>
-                <div id="historyContainer" class="history-container">
+            <section class="history-section" aria-labelledby="history-heading">
+                <h2 id="history-heading">打刻履歴</h2>
+                <div id="historyContainer" class="history-container" role="region" aria-label="打刻履歴一覧">
                     <p class="no-records">打刻履歴がありません</p>
                 </div>
             </section>
