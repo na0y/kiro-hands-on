@@ -172,6 +172,54 @@ header h1 {
     font-family: 'Courier New', monospace;
 }
 
+/* 出勤・退勤ペア表示のスタイル */
+.history-pair {
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    background-color: #fafafa;
+}
+
+.pair-date {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.pair-times {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.pair-time {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: 'Courier New', monospace;
+}
+
+.pair-time.clock-in {
+    background-color: #d5f4e6;
+    color: #27ae60;
+}
+
+.pair-time.clock-out {
+    background-color: #fadbd8;
+    color: #e74c3c;
+}
+
+/* 単独打刻記録のスタイル調整 */
+.history-item.single {
+    background-color: #fff9e6;
+    border-left: 4px solid #f39c12;
+    padding-left: 15px;
+    margin-bottom: 5px;
+}
+
 /* レスポンシブデザイン */
 @media (max-width: 600px) {
     .container {
@@ -192,5 +240,16 @@ header h1 {
         flex-direction: column;
         align-items: flex-start;
         gap: 5px;
+    }
+    
+    .pair-times {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    
+    .pair-time {
+        width: 100%;
+        text-align: center;
     }
 }
