@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>統合テスト - 勤怠打刻システム</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>日時フォーマット機能 統合テスト</h1>
+    <div id="testResults"></div>
+
+    <script src="js/DateTimeFormatter.js"></script>
+    <script>
+        function runTests() {
+            const results = [];
+            const formatter = new DateTimeFormatter();
+            
+            try {
+                // テスト1: 日本標準形式フォーマット
+                const testDate = new Date('2024-01-15T09:30:45.000Z');
+                const formattedDate = formatter.formatDate(testDate);
+                const formattedTime = formatter.formatTime(testDate);
+                const formattedDateTime = formatter.formatDateTime(testDate);
+                
+                results.push({
+                    name: '日付フォーマット',
+                    success: formattedDate.includes('年') && formattedDate.includes('月') && formattedDate.includes('日'),
+                    result: formattedDate
+                });
+                
+                results.push({
+                    name: '時刻フォーマット',
+                    success: /^\d{2}:\d{2}:\d{2}$/.test(formattedTime),
+                    result: formattedTime
+                });
+                
+                results.push({
+                    name: '日時フォーマット',
+                    success: formattedDateTime.includes('年') && formattedDateTime.includes(':'),
+                    result: formattedDateTime
+                });
+                
+                // テスト2: タイムゾーン機能
+                const isSupported = formatter.isTimeZoneSupported();
+                results.push({
+                    name: 'タイムゾーン対応',
+                    success: typeof isSupported === 'boolean',
+                    result: `対応状況: ${isSupported ? '対応' : '非対応'}`
+                });
+                
+                // テスト3: 現在時刻取得
+                const currentJapanTime = formatter.getCurrentJapanTime();
+                results.push({
+                    name: '現在の日本時間取得',
+                    success: currentJapanTime instanceof Date,
+                    result: formatter.formatDateTime(currentJapanTime)
+                });
+                
+                // テスト4: エラーハンドリング
+                const invalidDate = new Date('invalid');
+                const errorHandled = formatter.formatDateTime(invalidDate);
+                results.push({
+                    name: 'エラーハンドリング',
+                    success: typeof errorHandled === 'string',
+                    result: `不正な日付の処理: ${errorHandled}`
+                });
+                
+            } catch (error) {
+                results.push({
+                    name: 'テスト実行',
+                    success: false,
+                    result: `エラー: ${error.message}`
+                });
+            }
+            
+            // 結果を表示
+            const resultsContainer = document.getElementById('testResults');
+            resultsContainer.innerHTML = results.map(test => `
+                <div class="test-result ${test.success ? 'success' : 'error'}">
+                    <strong>${test.name}:</strong> ${test.success ? '✓ 成功' : '✗ 失敗'}<br>
+                    結果: ${test.result}
+                </div>
+            `).join('');
+            
+            // 全体の結果
+            const allPassed = results.every(test => test.success);
+            resultsContainer.innerHTML += `
+                <div class="test-result ${allPassed ? 'success' : 'error'}">
+                    <strong>総合結果:</strong> ${allPassed ? '全テスト成功' : 'テスト失敗あり'}
+                </div>
+            `;
+        }
+        
+        // ページ読み込み後にテスト実行
+        document.addEventListener('DOMContentLoaded', runTests);
+    </script>
+</body>
+</html>

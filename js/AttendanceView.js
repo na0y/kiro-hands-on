@@ -8,6 +8,9 @@ class AttendanceView {
         this.clockOutBtn = document.getElementById('clockOutBtn');
         this.messageArea = document.getElementById('messageArea');
         this.historyContainer = document.getElementById('historyContainer');
+        
+        // 日時フォーマッターを初期化
+        this.dateTimeFormatter = new DateTimeFormatter();
     }
 
     /**
@@ -157,10 +160,7 @@ class AttendanceView {
      * @returns {string} 日付文字列
      */
     getDateString(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day}`;
+        return this.dateTimeFormatter.getDateString(date);
     }
 
     /**
@@ -206,10 +206,7 @@ class AttendanceView {
      * @returns {string} フォーマットされた日付文字列
      */
     formatDate(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        return `${year}年${month}月${day}日`;
+        return this.dateTimeFormatter.formatDate(date);
     }
 
     /**
@@ -218,10 +215,7 @@ class AttendanceView {
      * @returns {string} フォーマットされた時刻文字列
      */
     formatTime(date) {
-        const hours = String(date.getHours()).padStart(2, '0');
-        const minutes = String(date.getMinutes()).padStart(2, '0');
-        const seconds = String(date.getSeconds()).padStart(2, '0');
-        return `${hours}:${minutes}:${seconds}`;
+        return this.dateTimeFormatter.formatTime(date);
     }
 
     /**
@@ -230,6 +224,6 @@ class AttendanceView {
      * @returns {string} フォーマットされた日時文字列
      */
     formatDateTime(date) {
-        return `${this.formatDate(date)} ${this.formatTime(date)}`;
+        return this.dateTimeFormatter.formatDateTime(date);
     }
 }
