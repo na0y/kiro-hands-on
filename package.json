@@ -1,0 +1,27 @@
+{
+  "name": "attendance-tracking-system",
+  "version": "1.0.0",
+  "description": "勤怠打刻システム - 従業員の出勤・退勤時刻を記録し、打刻履歴を確認できるWebアプリケーション",
+  "main": "index.html",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "serve": "python3 -m http.server 8000",
+    "serve-alt": "python -m http.server 8000"
+  },
+  "keywords": [
+    "attendance",
+    "time-tracking",
+    "javascript",
+    "mvc",
+    "property-based-testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "fast-check": "^3.15.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

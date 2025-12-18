@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>勤怠打刻システム</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>勤怠打刻システム</h1>
+        </header>
+        
+        <main>
+            <section class="clock-section">
+                <div class="clock-buttons">
+                    <button id="clockInBtn" class="clock-btn clock-in">出勤</button>
+                    <button id="clockOutBtn" class="clock-btn clock-out">退勤</button>
+                </div>
+                <div id="messageArea" class="message-area"></div>
+            </section>
+            
+            <section class="history-section">
+                <h2>打刻履歴</h2>
+                <div id="historyContainer" class="history-container">
+                    <p class="no-records">打刻履歴がありません</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="js/AttendanceModel.js"></script>
+    <script src="js/AttendanceView.js"></script>
+    <script src="js/AttendanceController.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
