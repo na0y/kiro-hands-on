@@ -46,12 +46,9 @@ class AttendanceModel {
             return null;
         }
         
-        // 日時順でソートして最新を取得
-        const sortedRecords = [...this.records].sort((a, b) => 
-            new Date(b.timestamp) - new Date(a.timestamp)
-        );
-        
-        return sortedRecords[0];
+        // 最後に追加された記録を返す（配列の最後の要素）
+        // これにより、同じタイムスタンプでも正しい順序が保たれる
+        return this.records[this.records.length - 1];
     }
 
     /**

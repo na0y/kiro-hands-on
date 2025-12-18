@@ -118,7 +118,7 @@ class AttendanceController {
             return !latestRecord || latestRecord.type === 'clock_out';
         } else if (type === 'clock_out') {
             // 退勤打刻の場合：最新が出勤の場合のみ可能
-            return latestRecord && latestRecord.type === 'clock_in';
+            return !!(latestRecord && latestRecord.type === 'clock_in');
         }
         
         return false;
